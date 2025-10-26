@@ -1,0 +1,1630 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 10, 40, 0.8)),
+    url("../images/tree.jpg") no-repeat center center fixed;
+  background-size: contain;
+  color: #fff;
+}
+
+/* Top Bar */
+.top-bar {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  padding: 8px 10px;
+  font-size: 14px;
+  z-index: 10;
+  position: relative;
+}
+
+.top-bar a {
+  color: #00aaff;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+/* Navbar */
+.navbar {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  color: #fff !important;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand i {
+  color: #00aaff;
+  margin-right: 6px;
+}
+
+.nav-link {
+  color: #ccc !important;
+  margin: 0 6px;
+  transition: color 0.3s;
+  font-size: 0.95rem;
+}
+
+.nav-link:hover {
+  color: #fff !important;
+}
+
+.btn-get-started {
+  background: #0066ff;
+  color: #fff;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: 0.3s;
+}
+
+.btn-get-started:hover {
+  background: #004ecc;
+}
+
+/* Hero Section */
+.hero-bg {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 15px 60px;
+  text-align: center;
+}
+
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* background: rgba(0, 0, 0, 0.4); */
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  width: 100%;
+}
+
+.hero-content h1 {
+  font-weight: 700;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  color: #f0f0f0;
+}
+
+.hero-content h1 span::after {
+  content: "Reinstatements";
+  animation: changeWord 6s infinite;
+  color: #a8c7ff;
+}
+
+@keyframes changeWord {
+  0%,
+  33% {
+    content: "Reinstatements";
+  }
+
+  34%,
+  66% {
+    content: "Approvals";
+  }
+
+  67%,
+  100% {
+    content: "Success";
+  }
+}
+
+.hero-content p {
+  color: #ddd;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+.btn-main {
+  background: #fff;
+  color: #000;
+  border-radius: 30px;
+  font-weight: 600;
+  padding: 10px 30px;
+  transition: all 0.3s;
+  border: none;
+}
+
+.btn-main:hover {
+  background: #ddd;
+}
+
+/* Stats Section */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.stat-item h3 {
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  color: #fff;
+}
+
+.stat-item p {
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+/* Logo Slider */
+.logo-slider {
+  margin-top: 60px;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+}
+
+.logo-track {
+  display: inline-flex;
+  animation: scroll 25s linear infinite;
+}
+
+.logo-track img {
+  height: 45px;
+  width: auto;
+  margin: 0 40px;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.logo-track img:hover {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Chat bubble */
+.chat-bubble {
+  position: fixed;
+  bottom: 25px;
+  right: 20px;
+  background: #005eff;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  animation: bounce 2s infinite;
+  z-index: 999;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Chat popup */
+.chat-popup {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  background: #fff;
+  color: #000;
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.chat-popup.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.chat-header {
+  background: #005eff;
+  color: #fff;
+  padding: 12px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-body {
+  padding: 15px;
+  height: 150px;
+  font-size: 0.9rem;
+}
+
+.chat-footer {
+  border-top: 1px solid #ddd;
+  display: flex;
+  padding: 8px;
+}
+
+.chat-footer input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 8px;
+  font-size: 0.9rem;
+}
+
+.chat-footer button {
+  background: #005eff;
+  border: none;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .navbar {
+    top: 20px;
+    padding: 0.5rem 1rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero-content p {
+    font-size: 0.95rem;
+  }
+
+  .stats-row {
+    gap: 25px;
+  }
+
+  .logo-track img {
+    height: 35px;
+    margin: 0 25px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-content h1 {
+    font-size: 1.4rem;
+  }
+
+  .btn-main {
+    padding: 8px 25px;
+    font-size: 0.9rem;
+  }
+
+  .stat-item h3 {
+    font-size: 1.4rem;
+  }
+
+  .stat-item p {
+    font-size: 0.85rem;
+  }
+
+  .navbar {
+    top: 10px;
+  }
+}
+/* ============== */
+/* Custom Styles for the layout */
+
+/* Variables for easier color management */
+:root {
+  --dark-blue-bg: #090a1a; /* Very dark background */
+  --card-bg-darker: #15162a; /* Card background color */
+  --text-color-light: #f0f0f0; /* Light text color */
+  --text-color-faded: #a0a0a0; /* Faded text color for descriptions */
+  --accent-blue: #5b5ff5; /* A primary blue accent color for icons/glow */
+}
+
+/* Section Title Styling */
+.section-title {
+  font-size: 2.5rem; /* Larger font size */
+  font-weight: 700;
+}
+
+/* Custom Card Styling (Rounded corners and background) */
+.custom-card {
+  background-color: var(--card-bg-darker);
+  border-radius: 20px; /* Highly rounded corners as in the image */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+  min-height: 250px; /* Ensure a minimum height for visual consistency */
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* Icon Styling */
+.card-icon i {
+  font-size: 2rem;
+  color: var(--text-color-light); /* Icon color */
+  /* Add a subtle icon glow using text-shadow */
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* Card Title */
+.custom-card .card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-color-light);
+  margin-bottom: 0.5rem;
+}
+
+/* Card Text/Description */
+.custom-card .card-text {
+  color: var(--text-color-faded);
+  font-size: 0.95rem;
+}
+
+/* Top Badge Styling */
+.custom-badge {
+  background-color: rgba(91, 95, 245, 0.2); /* Semi-transparent accent blue */
+  color: var(--text-color-light);
+  border: 1px solid rgba(91, 95, 245, 0.6); /* Subtle border */
+  border-radius: 50px; /* Pill shape */
+  font-size: 0.85rem;
+  font-weight: 500;
+  /* Initial state for the animation */
+  box-shadow: 0 0 8px var(--accent-blue);
+}
+
+/* Hover/Focus effect for the card (optional animation/interactivity) */
+.custom-card:hover {
+  transform: translateY(-5px); /* Lift the card slightly */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(91, 95, 245, 0.5); /* Add glow on hover */
+}
+
+/* Keyframes for a simple "pulse" animation on the badge */
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 8px var(--accent-blue);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--accent-blue), 0 0 20px rgba(91, 95, 245, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 8px var(--accent-blue);
+  }
+}
+
+/* Applying the animation */
+#animated-badge {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* Adjustments for Mobile Responsiveness */
+@media (max-width: 767.98px) {
+  .section-title {
+    font-size: 2rem;
+  }
+  .custom-card {
+    text-align: center; /* Center text on small screens */
+    min-height: auto; /* Allow height to collapse */
+  }
+  .card-icon {
+    display: flex;
+    justify-content: center;
+  }
+}
+/* khfdkshksdjf */
+/* Custom Styles for the layout */
+
+:root {
+  --dark-blue-bg: #090a1a; /* Very dark background */
+  --card-bg-darker: #15162a; /* Card background color */
+  --text-color-light: #f0f0f0; /* Light text color for titles */
+  --text-color-faded: #a0a0a0; /* Faded text color for descriptions/subtitle */
+  --accent-blue: #5b5ff5; /* Primary blue accent color */
+  --subtle-blue: #fff; /* A slightly less aggressive blue for the section title */
+}
+
+/* Section Title Styling */
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--subtle-blue); /* A darker blue for contrast */
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-color-faded);
+}
+
+/* Custom Card Styling */
+.custom-card {
+  background-color: var(--card-bg-darker);
+  border-radius: 12px; /* Slightly less rounded than the last example */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* Very subtle light border */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  text-align: left;
+  min-height: 160px; /* Ensure visual alignment */
+}
+
+/* Icon Styling (Icons on the left side of the title) */
+.card-icon i {
+  font-size: 1.5rem;
+  color: var(--accent-blue);
+  margin-right: 0.5rem;
+  /* Adding a subtle glow */
+  text-shadow: 0 0 5px rgba(91, 95, 245, 0.5);
+}
+
+/* Card Title */
+.custom-card .card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-color-light);
+  margin-bottom: 0.25rem;
+}
+
+/* Card Text/Description */
+.custom-card .card-text {
+  color: var(--text-color-faded);
+  font-size: 0.9rem;
+}
+
+/* Custom Card Body: Using flex for icon and title alignment (as seen in the image) */
+.custom-card .card-icon {
+  display: inline-flex;
+  align-items: center;
+  float: left; /* Keep icon to the left */
+  width: 25px; /* Fixed width for icon spacing */
+  height: 25px;
+}
+
+.custom-card .card-title {
+  margin-left: 30px; /* Offset the title to align with the icon */
+}
+
+/* Top Badge Styling */
+.custom-badge {
+  background-color: rgba(91, 95, 245, 0.1);
+  color: var(--text-color-light);
+  border: 1px solid rgba(91, 95, 245, 0.6);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0; /* Initial state for JavaScript fade-in */
+}
+
+/* Hover effect */
+.custom-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(91, 95, 245, 0.3);
+}
+
+/* Keyframes for the card 'pop-in' animation */
+@keyframes cardPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Adjustments for Mobile Responsiveness */
+@media (max-width: 767.98px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+  /* Center the title/icon in the card on mobile */
+  .custom-card .card-icon {
+    float: none;
+    margin: 0 auto 0.5rem;
+    display: block;
+    width: auto;
+    height: auto;
+  }
+  .custom-card .card-title {
+    margin-left: 0;
+    text-align: center;
+  }
+  .custom-card .card-text {
+    text-align: center;
+  }
+}
+/* hghkgkjk */
+/* Custom Styles for the CTA layout */
+
+:root {
+  --dark-blue-bg: #090a1a;
+  --box-bg-darker: rgba(
+    25,
+    27,
+    48,
+    0.75
+  ); /* Semi-transparent dark background for the box */
+  --text-color-light: #f0f0f0;
+  --text-color-faded: #a0a0a0;
+  --accent-blue: #5b5ff5;
+  --btn-bg: #e6e6e6; /* Light gray for the button */
+  --btn-text: #212529; /* Dark text for the button */
+}
+
+/* Background Texture/Gradient Effect */
+.cta-background-container {
+  /* Using a linear gradient with noise/grain effect for the background */
+  /* The SVG is a very subtle grain/noise effect */
+  background-size: cover;
+  min-height: 400px;
+  padding: 5rem 0;
+}
+
+/* Custom CTA Box Styling (The main centered rectangle) */
+.custom-cta-box {
+  max-width: 650px;
+  background-color: var(--box-bg-darker);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px); /* Optional: Adds a slight blur effect */
+
+  /* Glowing Effect (Subtle Box Shadow) */
+  box-shadow: 0 0 40px rgba(91, 95, 245, 0.2), 0 0 15px rgba(0, 0, 0, 0.5);
+
+  /* Initial state for JavaScript fade-in */
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Badge Styling */
+.cta-badge {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-color-light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Title Styling */
+.cta-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+/* Subtitle/Text Styling */
+.cta-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-color-faded);
+}
+
+/* CTA Button Styling */
+.custom-cta-btn {
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Button Animation/Hover Effect */
+.custom-cta-btn:hover {
+  background-color: #ffffff; /* Brighter white on hover */
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2), 0 0 10px var(--accent-blue); /* Subtle glow on hover */
+  transform: translateY(-2px);
+  color: var(--btn-text);
+}
+
+/* Animation Keyframes for the CTA box entrance */
+@keyframes ctaFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* hgjh */
+/* Top Badge Styling */
+.custom-benefit-badge {
+  background-color: rgba(91, 95, 245, 0.1);
+  color: var(--text-color-light);
+  border: 1px solid rgba(91, 95, 245, 0.6);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Hover effect */
+.custom-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(91, 95, 245, 0.3);
+}
+/* Keyframes for card entrance (slide-up and fade-in) */
+@keyframes cardSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 767.98px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+  .custom-card {
+    min-height: auto;
+  }
+}
+/* hggk */
+/* Custom CSS to replicate the image design */
+
+/* Section styling to cover the viewport and apply the texture */
+.admix-section {
+  min-height: 100vh;
+  padding: 50px 15px;
+  color: white; /* Default text color is white */
+
+  /* Background: Dark blue gradient with a subtle noise/texture effect */
+  background-size: cover;
+  background-position: center;
+}
+
+/* Headings and Text */
+.main-heading {
+  font-size: 2.2rem;
+  font-weight: 300; /* Lighter weight for modern look */
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.main-heading strong {
+  font-weight: 700; /* Bold the 'Admix Marketing' part */
+}
+
+.sub-text {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7); /* Slightly dimmed white */
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Claim Results Button */
+.claim-btn {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.8);
+  background-color: transparent;
+  padding: 5px 15px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.claim-btn:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Category Buttons Styling */
+.category-btn {
+  /* Base style: Dark background, light border, white text */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(0, 0, 0, 0.3);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.category-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: white;
+  color: white;
+}
+
+/* Active/Selected Button Style (for 'Dropshipping') */
+.active-btn {
+  /* Style to match the white button in the image */
+  background-color: white !important;
+  color: black !important;
+  border-color: white !important;
+}
+.active-btn:hover {
+  background-color: #f0f0f0 !important;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .main-heading {
+    font-size: 3.5rem;
+  }
+  .category-grid {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 576px) {
+  /* Adjust button width for very small screens if needed, 
+       but col-6 in Bootstrap already handles this by putting two buttons per row */
+}
+/* hkjhkdsjhfkjhskjghsj */
+
+/* Section styling to cover the viewport and apply the texture */
+.testimonial-section {
+  min-height: 100vh;
+  color: white; /* Default text color is white */
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Ensures texture looks nice on scroll */
+}
+
+/* Typography */
+.stars i {
+  color: #ffc107; /* Standard yellow/gold for stars */
+  font-size: 1.2rem;
+}
+
+.reviewer-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.reviewer-title {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+.review-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.read-more-btn {
+  color: #007bff; /* Blue link color for the "Read more" */
+  cursor: pointer;
+  font-weight: bold;
+  display: block; /* To match the image style */
+  margin-top: 5px;
+}
+
+/* Comparison Cards */
+.card {
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.before-card {
+  background-color: #1a1a1e; /* Very dark/blackish color */
+  color: white;
+}
+
+.after-card {
+  background-color: #3b5bdf; /* Bright blue color */
+  color: white;
+}
+
+.card hr {
+  border-color: rgba(255, 255, 255, 0.1);
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 300;
+  margin-bottom: 0;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  font-size: 1.1rem;
+}
+
+.stat-label {
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.stat-value {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Arrow Separator */
+.arrow-icon {
+  font-size: 2rem;
+  color: white;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 575.98px) {
+  /* On mobile, cards stack, no need for the arrow */
+  .arrow-container {
+    display: none !important;
+  }
+  .comparison-wrapper .col-12 {
+    /* Add a small space between stacked cards on mobile */
+    margin-bottom: 1rem;
+  }
+  .testimonial-section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  /* Adjust spacing for small tablets/landscape mobile */
+  .stat-value {
+    font-size: 1.1rem;
+  }
+}
+/* hgkggkgkbvnbvmz */
+
+/* Section styling to cover the viewport and apply the texture */
+.admix-section {
+  min-height: 100vh;
+  color: white; /* Default text color is white */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Ensures texture looks nice on scroll */
+}
+
+/* Central CTA Box */
+.cta-box {
+  background-color: rgba(18, 25, 37, 0.8); /* Darker transparent background */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  max-width: 700px; /* Limit width to match image */
+}
+
+.cta-tag {
+  border-radius: 20px;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 5px 15px;
+  font-size: 0.85rem;
+}
+.cta-tag:hover {
+  color: white;
+  border-color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.cta-tag .fa-brands {
+  margin-right: 5px;
+}
+
+.cta-heading {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.cta-subtext {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.message-btn {
+  background-color: white;
+  color: black;
+  border-radius: 5px;
+  padding: 10px 25px;
+  font-weight: bold;
+}
+.message-btn:hover {
+  background-color: #f0f0f0;
+}
+.message-btn .fa-regular {
+  margin-right: 8px;
+}
+
+/* Feature Tags (Scrolling Rows) */
+.feature-tags-wrapper {
+  position: relative;
+  width: 100%;
+  /* Masks the overflowing content for the infinite scroll effect */
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+
+.feature-tags-scroll-container {
+  overflow: hidden; /* Hide scrollbar but allow content overflow */
+  white-space: nowrap; /* Keep tags on a single line */
+  padding: 10px 0; /* Vertical padding */
+}
+
+.feature-tags-row {
+  display: inline-flex; /* Allows items to sit side-by-side */
+  gap: 10px; /* Space between tags */
+  animation: scrollTags 30s linear infinite; /* Adjust speed with duration */
+}
+
+/* Second row scrolls in reverse/with a delay to offset */
+.feature-tags-row.animation-delay {
+  animation-delay: -15s; /* Start second row half-way through animation */
+  animation-direction: reverse; /* Scroll in opposite direction */
+}
+
+.feature-tag {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.08
+  ); /* Light transparent background */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-size: 0.85rem;
+  flex-shrink: 0; /* Prevent tags from shrinking */
+}
+.feature-tag:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: white;
+  color: white;
+}
+
+/* Keyframe animation for infinite horizontal scrolling */
+@keyframes scrollTags {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(
+      -50%
+    ); /* Scroll halfway through to create infinite loop */
+  }
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .cta-heading {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .cta-heading {
+    font-size: 1.8rem;
+  }
+  .cta-box {
+    padding: 30px 20px;
+  }
+  .message-btn {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+  }
+  .feature-tag {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+  }
+  /* Adjust animation speed for smaller screens if needed */
+  .feature-tags-row {
+    animation-duration: 25s;
+  }
+  .feature-tags-row.animation-delay {
+    animation-delay: -12.5s;
+  }
+}
+/* khgksgjdfksjghkshg */
+
+/* Section styling to cover the viewport and apply the texture */
+.pricing-section {
+  min-height: 100vh;
+  color: white; /* Default text color is white */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Ensures texture looks nice on scroll */
+  padding-top: 80px; /* Add some top padding to clear navigation */
+  padding-bottom: 80px;
+}
+
+/* Section Headings */
+.section-heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.section-subtext {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Toggle Switch */
+.toggle-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.toggle-container .badge {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  padding: 8px 15px;
+  font-weight: normal;
+  font-size: 0.85rem;
+}
+.toggle-container .form-switch .form-check-input {
+  width: 2.5em; /* Default width */
+  height: 1.25em; /* Default height */
+  background-color: #dee2e6;
+  border-color: #dee2e6;
+  transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+}
+.toggle-container .form-switch .form-check-input:checked {
+  background-color: #0d6efd; /* Bootstrap primary blue */
+  border-color: #0d6efd;
+}
+.toggle-container .form-switch .form-check-label {
+  font-size: 0.95rem;
+  margin-left: 0.5rem;
+  user-select: none;
+}
+
+/* Pricing Cards */
+.pricing-cards-wrapper {
+  align-items: stretch; /* Make all cards the same height */
+}
+
+.pricing-card {
+  background-color: rgba(18, 25, 37, 0.8); /* Darker transparent background */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: white;
+  display: flex; /* For pushing button to bottom */
+  flex-direction: column;
+}
+
+.featured-card {
+  background-color: #3b5bdf; /* Bright blue background for featured card */
+  border-color: #3b5bdf;
+  transform: scale(1.03); /* Slightly enlarge the featured card */
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-badge {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.featured-card .plan-badge {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.plan-duration {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+}
+
+.plan-price {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+.plan-price sub {
+  font-size: 0.8rem;
+  vertical-align: middle;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  min-height: 40px; /* Ensure consistent height for titles */
+}
+.featured-card .card-title {
+  color: #fff;
+}
+
+.plan-description {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  min-height: 60px; /* Ensure consistent height for descriptions */
+}
+
+.what-included {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.feature-list {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.5rem;
+  flex-grow: 1; /* Allows list to take up available space */
+}
+.feature-list li {
+  margin-bottom: 8px;
+}
+.feature-list i {
+  color: #4caf50; /* Green checkmark */
+}
+.featured-card .feature-list i {
+  color: #fff; /* White checkmark on featured card */
+}
+
+/* Buttons */
+.btn-dark {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 10px 20px;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+}
+.btn-dark:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.btn-primary {
+  /* For the featured card button */
+  background-color: white;
+  border-color: white;
+  color: #3b5bdf; /* Text color matching featured card background */
+  padding: 10px 20px;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
+}
+.btn-primary:hover {
+  background-color: #f0f0f0;
+  border-color: #f0f0f0;
+  color: #3b5bdf;
+}
+
+.feature-badge {
+  background-color: rgba(0, 0, 0, 0.2); /* Darker badge on featured card */
+  color: white;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* Responsive adjustments */
+@media (min-width: 992px) {
+  /* Large devices */
+  .pricing-card {
+    padding: 20px;
+  }
+  .featured-card {
+    margin-top: -20px; /* Adjust if cards need to align slightly differently */
+    margin-bottom: -20px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* Medium and small devices */
+  .featured-card {
+    transform: scale(1); /* Remove scale effect on smaller screens */
+  }
+  .section-heading {
+    font-size: 2rem;
+  }
+  .pricing-card {
+    margin-bottom: 20px; /* Add space between stacked cards */
+  }
+  .pricing-cards-wrapper .col-md-6:nth-child(even) .pricing-card {
+    margin-bottom: 0; /* Remove bottom margin for the last card in a pair */
+  }
+  .pricing-cards-wrapper .col-md-6:last-child .pricing-card {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Small devices (mobile) */
+  .section-heading {
+    font-size: 1.8rem;
+  }
+  .pricing-card {
+    margin-bottom: 15px; /* Consistent margin for single column stack */
+  }
+  .pricing-cards-wrapper .col-12:last-child .pricing-card {
+    margin-bottom: 0;
+  }
+  .plan-price {
+    font-size: 2rem;
+  }
+  .card-title {
+    font-size: 1.3rem;
+    min-height: auto; /* Allow titles to wrap naturally */
+  }
+  .plan-description {
+    min-height: auto; /* Allow descriptions to wrap naturally */
+  }
+}
+
+/* kzhvkjhckjvjcjvlz */
+/* Placeholder for dark blue/black grainy background from image */
+
+.container-custom {
+  max-width: 600px;
+  text-align: center;
+}
+
+.header-tag {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 5px 15px;
+  border-radius: 50px;
+  display: inline-block;
+  font-size: 0.8rem;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.step-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 50px;
+}
+
+/* Step Styling */
+.step-container {
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: 30px;
+  /* Animation related styles */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.step-container.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.step-number {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20px;
+  flex-shrink: 0;
+  /* Prevents number from shrinking */
+}
+
+.step-content {
+  flex-grow: 1;
+}
+
+.step-box {
+  background-color: rgba(0, 0, 0, 0.4);
+  /* Slightly transparent dark box */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.step-heading {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+/* hdljhlgjhljhgou */
+
+.container-custom {
+  max-width: 800px;
+  /* Max width for centralizing content */
+}
+
+/* 2. Header and Title Styling */
+.header-tag {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 5px 15px;
+  border-radius: 50px;
+  display: inline-block;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+/* 3. FAQ Accordion Styling (Overriding Bootstrap defaults) */
+.accordion-item {
+  background-color: transparent;
+  /* Make background transparent */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Subtle white border */
+  margin-bottom: 10px;
+  border-radius: 5px !important;
+  overflow: hidden;
+}
+
+.accordion-button {
+  background-color: transparent;
+  /* Button background transparent */
+  color: #ffffff;
+  /* Text color */
+  font-weight: 500;
+  padding: 1rem 1.25rem;
+  box-shadow: none;
+  /* Remove default button shadow */
+}
+
+/* Style for the button when it's NOT collapsed (open) */
+.accordion-button:not(.collapsed) {
+  background-color: rgba(255, 255, 255, 0.05);
+  /* Slight highlight when open */
+  color: #ffffff;
+}
+
+/* Styling the plus/minus icon (optional: keeps default Bootstrap icon) */
+.accordion-button::after {
+  filter: invert(1);
+  /* Ensure the icon is white/visible on dark background */
+}
+
+.accordion-body {
+  color: rgba(255, 255, 255, 0.7);
+  /* Lighter text for the answer */
+  background-color: rgba(0, 0, 0, 0.2);
+  /* Darker background for the open panel */
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 4. Guarantee Box Styling */
+.guarantee-box {
+  background-color: rgba(0, 0, 0, 0.4);
+  /* Dark, slightly transparent box */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px;
+  margin-top: 50px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.guarantee-heading {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.guarantee-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+.btn-blue-custom {
+  background-color: #0d6efd;
+  /* Standard Bootstrap blue for the button */
+  border-color: #0d6efd;
+  color: #ffffff;
+  padding: 10px 40px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.btn-blue-custom:hover {
+  background-color: #0a58ca;
+  border-color: #0a58ca;
+  color: #ffffff;
+}
+/* footer  */
+/* 1. Base Styling for the Footer */
+.custom-footer {
+  background-color: #0d1a2f3f;
+  /* Dark blue/black base color */
+  color: #ffffff;
+  padding: 40px 15px 15px;
+  /* Top padding is larger, bottom is standard */
+  font-size: 0.9rem;
+  /* Add grainy texture simulation */
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 5px 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 2. Top Section Styling (Company Info, Social, Links) */
+.footer-top-content {
+  display: flex;
+  flex-wrap: wrap;
+  /* Allows wrapping on small screens */
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+/* Left Column: Company Info */
+.company-info {
+  /* Bootstrap handles the stacking on mobile, this ensures spacing */
+  margin-bottom: 20px;
+}
+
+.company-info strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.company-info p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Center/Right Column: Social and Links */
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Center on mobile */
+  gap: 25px;
+  /* Space between social and nav links */
+  width: 100%;
+  /* Take full width on mobile for better centering */
+  margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+  /* Desktop/Tablet layout adjustments */
+  .social-links {
+    width: auto;
+    justify-content: flex-end;
+    /* Align to the right on desktop */
+    margin-bottom: 0;
+  }
+}
+
+.social-icons a {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #0d6efd;
+  /* Highlight color on hover */
+}
+
+.footer-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+  color: #0d6efd;
+  /* Highlight color on hover */
+}
+
+/* 3. Divider and Copyright */
+hr {
+  border-color: rgba(255, 255, 255, 0.1);
+  margin: 15px 0;
+}
+
+.copyright-text {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  padding-top: 15px;
+}
